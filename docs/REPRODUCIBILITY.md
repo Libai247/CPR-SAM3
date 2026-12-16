@@ -52,7 +52,8 @@ protocol. It does not run image-disjoint ablations.
 ## How a prediction is selected
 
 The [profiles](../configs) fix the primary prediction before evaluation.
-The same class prompts and input masks apply to the paired baseline.
+The release evaluates CPR-SAM3 on the four primary datasets. It does
+not run baseline, ablation or cross-model transfer experiments.
 The runner never selects a branch by its evaluation score.
 
 1. **Section 3.2.** The candidate pool combines SAM3 outputs and the aligned

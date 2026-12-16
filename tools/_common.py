@@ -16,7 +16,7 @@ def setup(args):
     from cpr_sam3.runtime import RuntimePaths, initialize, load_profile
 
     paths = RuntimePaths.load(args.paths)
-    initialize(paths, args.allow_upstream_drift, require_dino=not getattr(args, "baseline", False))
+    initialize(paths, args.allow_upstream_drift, require_dino=True)
     import torch
     if not torch.cuda.is_available():
         raise RuntimeError("SAM3 inference in this release requires a CUDA GPU.")

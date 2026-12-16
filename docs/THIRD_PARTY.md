@@ -31,9 +31,8 @@ out of public commits.
 
 ## Manuscript Figures
 
-`assets/framework.png` and `assets/qualitative.png` are the authors' existing
-manuscript Figures 3 and 5, respectively, copied without changing the depicted
-method or predictions. The figures contain benchmark image crops; the
+`assets/framework.png` and `assets/qualitative.png` are the authors' revised
+Figure 3 rendered from the paper PDF and the original Figure 5, respectively. The figures contain benchmark image crops; the
 underlying imagery remains subject to the original dataset terms:
-[ISPRS](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/semantic-labeling.aspx)
-and [OpenEarthMap](https://www.open-earth-map.org/).
+[ISPRS](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/semantic-labeling.aspx),
+[LoveDA](https://github.com/Junjue-Wang/LoveDA) and [OpenEarthMap](https://www.open-earth-map.org/).

@@ -10,13 +10,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     add_runtime_arguments(parser)
     parser.add_argument("--image", required=True)
-    parser.add_argument("--bank", help="Prototype .pt bank (required unless --baseline)")
-    parser.add_argument("--baseline", action="store_true")
+    parser.add_argument("--bank", required=True, help="CPR-SAM3 prototype bank (.pt)")
     parser.add_argument("--output-dir", required=True)
     args = parser.parse_args()
     if not Path(args.image).is_file():
         parser.error("--image must be an existing RGB image")
-    if not args.baseline and (not args.bank or not Path(args.bank).is_file()):
+    if not Path(args.bank).is_file():
         parser.error("--bank must name an existing prototype bank for CPR-SAM3")
     paths, profile = setup(args)
     import numpy as np
@@ -26,7 +25,7 @@ def main():
     from PIL import Image
     from cpr_sam3.runtime import model_config
 
-    cfg, model_spec = model_config(profile, paths, args.bank, args.baseline)
+    cfg, model_spec = model_config(profile, paths, args.bank)
     model = MODELS.build(model_spec).eval().requires_grad_(False)
     image_path = Path(args.image).resolve()
     with Image.open(image_path) as source:

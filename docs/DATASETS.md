@@ -44,8 +44,7 @@ Labels must be class-index masks, not RGB palette images.
   not automatically zero. This configured evaluation differs from simply
   averaging eight foreground classes.
 
-Baseline and CPR-SAM3 evaluations must use the same prepared data, split,
-class set, and ignore-label mapping.
+Use the prepared splits, class order and ignore-label mappings above.
 
 The manuscript reports 398 / 2016 / 1669 / 384 evaluation images for Vaihingen /
 Potsdam / LoveDA / OpenEarthMap. Matching image counts alone does not establish

@@ -1,4 +1,4 @@
-"""Evaluate baseline or fixed CPR-SAM3 predictions with MMSegmentation."""
+"""Evaluate fixed CPR-SAM3 predictions with MMSegmentation."""
 
 import argparse
 from pathlib import Path
@@ -10,13 +10,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     add_runtime_arguments(parser)
     parser.add_argument("--data-root", required=True, help="Prepared benchmark root, not its parent")
-    parser.add_argument("--bank", help="Prototype .pt bank (required unless --baseline)")
-    parser.add_argument("--baseline", action="store_true")
+    parser.add_argument("--bank", required=True, help="CPR-SAM3 prototype bank (.pt)")
     parser.add_argument("--work-dir", required=True)
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--expected-images", type=int, help="Require this many evaluation images")
     args = parser.parse_args()
-    if not args.baseline and (not args.bank or not Path(args.bank).is_file()):
+    if not Path(args.bank).is_file():
         parser.error("--bank must name an existing prototype bank for CPR-SAM3")
     paths, profile = setup(args)
     from cpr_sam3.runtime import model_config
@@ -32,7 +31,7 @@ def main():
         def intersect_and_union(pred_label, label, *args, **kwargs):
             return IoUMetric.intersect_and_union(pred_label.cpu(), label.cpu(), *args, **kwargs)
 
-    cfg, model = model_config(profile, paths, args.bank, args.baseline)
+    cfg, model = model_config(profile, paths, args.bank)
     cfg.model = model
     cfg.data_root = str(Path(args.data_root).resolve())
     cfg.test_dataloader.dataset.data_root = cfg.data_root
