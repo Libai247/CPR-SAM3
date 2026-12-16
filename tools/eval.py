@@ -14,12 +14,23 @@ def main():
     parser.add_argument("--baseline", action="store_true")
     parser.add_argument("--work-dir", required=True)
     parser.add_argument("--workers", type=int, default=0)
+    parser.add_argument("--expected-images", type=int, help="Require this many evaluation images")
     args = parser.parse_args()
     if not args.baseline and (not args.bank or not Path(args.bank).is_file()):
         parser.error("--bank must name an existing prototype bank for CPR-SAM3")
     paths, profile = setup(args)
     from cpr_sam3.runtime import model_config
     from mmengine.runner import Runner
+
+    from mmseg.evaluation.metrics import IoUMetric
+    from mmseg.registry import METRICS
+
+    @METRICS.register_module()
+    class CPRCPUIoUMetric(IoUMetric):
+        """Accumulate histograms on CPU while keeping prediction on GPU."""
+        @staticmethod
+        def intersect_and_union(pred_label, label, *args, **kwargs):
+            return IoUMetric.intersect_and_union(pred_label.cpu(), label.cpu(), *args, **kwargs)
 
     cfg, model = model_config(profile, paths, args.bank, args.baseline)
     cfg.model = model
@@ -30,9 +41,13 @@ def main():
     cfg.launcher = "none"
     cfg.work_dir = str(Path(args.work_dir).resolve())
     cfg.randomness = dict(seed=0, deterministic=True)
-    cfg.test_evaluator = dict(type="IoUMetric", iou_metrics=["mIoU", "mFscore"])
+    cfg.test_evaluator = dict(type="CPRCPUIoUMetric", iou_metrics=["mIoU", "mFscore"])
     write_run_record(cfg.work_dir, args, paths)
     runner = Runner.from_cfg(cfg)
+    if args.expected_images is not None:
+        count = len(runner.test_dataloader.dataset)
+        if count != args.expected_images:
+            raise ValueError(f"Expected {args.expected_images} images, found {count}")
     result = runner.test()
     import json
     (Path(cfg.work_dir) / "metrics.json").write_text(json.dumps(result, indent=2), encoding="utf-8")

@@ -44,11 +44,13 @@ The best result in each column is in bold. SegEarth-OV3 is the SAM3 baseline.
 | ReAttnCLIP | 29.90 | 48.70 | 37.00 | 41.10 | 39.18 |
 | ConInfer | 31.37 | 49.99 | 39.33 | 41.95 | 40.66 |
 | TMPA | 43.40 | 51.10 | 39.70 | 42.20 | 44.10 |
-| SegEarth-OV3 | 60.76 | 57.85 | 47.37 | 44.10 | 52.52 |
-| **CPR-SAM3 (ours)** | **62.93** | **60.15** | **49.59** | **47.23** | **54.98** |
+| SegEarth-OV3 | 60.76 | 57.85 | 47.37 | 44.14 | 52.53 |
+| **CPR-SAM3 (ours)** | **62.93** | **60.15** | **49.59** | **47.23** | **54.97** |
 
-Results and figures are from the manuscript. This release has passed CPU tests;
-end-to-end GPU reproduction is pending. See [implementation and evaluation notes](docs/REPRODUCIBILITY.md).
+The main comparison uses the original prototype banks. The reference lists
+and hashes for the rebuilt banks in Table 17 are included in this release.
+See [the reproduction guide](docs/REPRODUCIBILITY.md) for the measured scores,
+dataset profiles and mapping from equations to code.
 
 <details>
 <summary>Qualitative comparisons on OpenEarthMap</summary>
@@ -127,6 +129,12 @@ label mappings.
 Reference directories in the last column are relative to the dataset root.
 
 ## Usage
+
+After installation, data preparation and path configuration, run
+`python reproduce.py --dataset vaihingen` to rebuild the prototype bank,
+evaluate the model and compare the result with Table 17. Use
+`python reproduce.py --check-only` to verify reference images without inference.
+See [all four datasets](docs/REPRODUCIBILITY.md).
 
 Run the commands below from the repository root. They use Vaihingen as an
 example; each dataset needs its own prototype bank.

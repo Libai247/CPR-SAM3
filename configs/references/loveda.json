@@ -1,0 +1,279 @@
+{
+  "dataset": "loveda",
+  "sampling": "sorted_uniform_linspace",
+  "references": [
+    {
+      "image": "2522.png",
+      "sha256": "f3cd05870385bd7f978b345b703d407cca757d909fc7be64011449ca711b19fd"
+    },
+    {
+      "image": "2548.png",
+      "sha256": "6ff73ed0573e39a0633a2d5f7a68bcd76a8b9f3dc1dd53918ed16fa663d5d7e4"
+    },
+    {
+      "image": "2575.png",
+      "sha256": "77e264d345e9ff6dd5f6a3859b5aeecea3c9ea06b464c43a98df3f071604bb40"
+    },
+    {
+      "image": "2601.png",
+      "sha256": "02ca6f452fcbba84b8e564b0524affb8318b4fcf2ef8b34fc569666d42b154ec"
+    },
+    {
+      "image": "2628.png",
+      "sha256": "e5de6d58cd08c87a8f690c311cd49a4f1dffb2ae9da79958af32cb85d0c695dc"
+    },
+    {
+      "image": "2654.png",
+      "sha256": "0be3e216b3caf12db63402c5cc74054c79b0cb246fc7e4cad0956d6ed5d9fb6b"
+    },
+    {
+      "image": "2681.png",
+      "sha256": "bf70b4006eba5284d40d97c63733b6aa9f83bc8f879c82626203c0be3c62b5d5"
+    },
+    {
+      "image": "2707.png",
+      "sha256": "6b9037ab75eb99848028c5116f10040949b635fe49a8edcda0adffd27764c4f6"
+    },
+    {
+      "image": "2734.png",
+      "sha256": "84fc38ff32e8040922d7c6f61b719075c8557d243a7eae1d476eb97c59ce35ca"
+    },
+    {
+      "image": "2760.png",
+      "sha256": "f4d3f0462d9a8a3731c8e6e0a9f4094b322d9f0bd33e4ec86ee6dbda21c80958"
+    },
+    {
+      "image": "2787.png",
+      "sha256": "2efcf132c47054cb7dc0c167e1e3aecc8ca3dd5885356c5b170d69b32183cad9"
+    },
+    {
+      "image": "2813.png",
+      "sha256": "d70cc458dcf4d8e7344d31c6d10594eb84676ef423ff23e682c92f25e4b1ecb1"
+    },
+    {
+      "image": "2840.png",
+      "sha256": "525c0195af499c2536b526af7ae9a26785b58bed676730528fbe6470afffbc44"
+    },
+    {
+      "image": "2866.png",
+      "sha256": "adc3c187ebfd22fccf8e56f0318c9ed6ff055f92e846f530a7fd168c21bfc8cb"
+    },
+    {
+      "image": "2893.png",
+      "sha256": "3e8f89d7308b6d4030debd448efc90bb884f4e7104cecdfb52074adc32a26b47"
+    },
+    {
+      "image": "2919.png",
+      "sha256": "f308c1015c1cdff22ad318cbbb850ffe737a980408622771f6e96878da94222f"
+    },
+    {
+      "image": "2946.png",
+      "sha256": "eed81db57d39fa49039d981bd195912cfe8c93dc164c6eb31eaeb29dd9936b6c"
+    },
+    {
+      "image": "2972.png",
+      "sha256": "dd8db572326f571d6ddbfc54b240ae07b287b0f07fcd5a6d2e06eafa59579b12"
+    },
+    {
+      "image": "2999.png",
+      "sha256": "30d91f67fd47a47b9b6f1ee253e2f30c5e0f7f3a895d9473b608868b9845a7d2"
+    },
+    {
+      "image": "3025.png",
+      "sha256": "de7ebc69e3bef89ac6d705095b4677bcee57868e26c3b61d6df6d18b9a10e883"
+    },
+    {
+      "image": "3052.png",
+      "sha256": "8605de0d9e72353e0a60b985b53cbaa6452d55070633fd0100f00330af2d0c70"
+    },
+    {
+      "image": "3078.png",
+      "sha256": "e8346b9f749a86947b9fb4c863a622f2cc3e74d63eabf88f2284f43e5b1573be"
+    },
+    {
+      "image": "3104.png",
+      "sha256": "aee6b79aa45760b3cdfb4b7fd47414f09afcb7d4afa07a95f7c4bf80f8b42bbc"
+    },
+    {
+      "image": "3131.png",
+      "sha256": "ed4d865e3fd0e32d72317ac1befe0f700203efbd645d03c20e785d1c87f9acf6"
+    },
+    {
+      "image": "3157.png",
+      "sha256": "35e33c88313efcdad531ab3abb136d2a2c9a5f055ca70a00497e025ac8ff9a9f"
+    },
+    {
+      "image": "3184.png",
+      "sha256": "94538b1309ac8296c9f53df32e0a0748ac8a05b5f917c0f0faf4796cc3e4feb4"
+    },
+    {
+      "image": "3210.png",
+      "sha256": "9a33a2066a75bd0b2b60e5f664a15f9d576ac286197ab6d9a513ae93505ce00f"
+    },
+    {
+      "image": "3237.png",
+      "sha256": "a7e81a7b80cf5377fb5988a0df26a5e2669e65205abd984a37515c41e85d5dbb"
+    },
+    {
+      "image": "3263.png",
+      "sha256": "5330ee4d3abf7fcbef89c8af2722a073def0798d884e750b87ca55a249db1bda"
+    },
+    {
+      "image": "3290.png",
+      "sha256": "074566340118175aedc75bebb4bfdb893e3b9466baa6bd5ea89f67f7ffb33609"
+    },
+    {
+      "image": "3316.png",
+      "sha256": "d050fbf1cd9f7fa67de563de7dc55eb285547bb17057cc07cc5ca7f14a06b14f"
+    },
+    {
+      "image": "3343.png",
+      "sha256": "9865c25368c06921edf3ad63760a122ced362d90654aea1ec77a6fcf7220a2b9"
+    },
+    {
+      "image": "3369.png",
+      "sha256": "579f69307af5dcf58717e4ba3741810c6a35a85b138afbdb8e808b0bc63764e3"
+    },
+    {
+      "image": "3396.png",
+      "sha256": "ded31f2f2a84a3bada1b34716950ea676ab3289274e6ae17d06640bc8f178a64"
+    },
+    {
+      "image": "3422.png",
+      "sha256": "7ecadb58bc98b305e7de6d5905b9b5498067bdfc3afee5bd71345a898be407e1"
+    },
+    {
+      "image": "3449.png",
+      "sha256": "5640275302c5e3aa227235d3e3e6a3e614a7d70c34aafe43a69e7e992c275b88"
+    },
+    {
+      "image": "3475.png",
+      "sha256": "610373258111cceff5d983eac1b6f1e78c5d9d524fabb5c150ddba46c2a3724f"
+    },
+    {
+      "image": "3502.png",
+      "sha256": "58f541e737cc785d9cdeff894faeeead95cc3684e0ec6953ca3dbfa8bc3ce046"
+    },
+    {
+      "image": "3528.png",
+      "sha256": "f6cd75aa025d74cc25649fca785ec5ca6785224a9007dfad87608600c9db8833"
+    },
+    {
+      "image": "3555.png",
+      "sha256": "0ebd2ecab47cde1ec4f555f83e019586d08e5e1d1f2dcf4b6b3702728a05c62d"
+    },
+    {
+      "image": "3581.png",
+      "sha256": "f38f22e35c0d1e73b4d4220c3b9c1077ce10026570f334d44f193b46d57a3346"
+    },
+    {
+      "image": "3608.png",
+      "sha256": "a40f39ece16539d5425bd11c1b5bf8c00702ae6c87ca97d5d2671b57f14687f7"
+    },
+    {
+      "image": "3634.png",
+      "sha256": "fd0cbf0152e9420ade6893ab2d142e1cfa4db889b3c454e627a4c090d54cbb79"
+    },
+    {
+      "image": "3660.png",
+      "sha256": "37875d7efb4b7391d64f908a2add2d414b40f3029315b6b258e42ce52ffcf30d"
+    },
+    {
+      "image": "3687.png",
+      "sha256": "966b573dfeee2e2dba6f8b2182bd196bb6f2f1564927976a6a7fd59d82550781"
+    },
+    {
+      "image": "3713.png",
+      "sha256": "63a8ad45587536c87fdd70ad0dc7a65432e50c04a7a5ebe279009b66150ea244"
+    },
+    {
+      "image": "3740.png",
+      "sha256": "d78856955a8382687afd413ae5e1ab9a474c848ba0bf0a9087aca2e6853302f0"
+    },
+    {
+      "image": "3766.png",
+      "sha256": "5307f39cdc158f78ac007d1f52d2ab98a9fd5a8e84869f8b3057a7a8dea5fd16"
+    },
+    {
+      "image": "3793.png",
+      "sha256": "d144ea5ed9068881d78bc40c628ab2675444616a1426a9b882278be2620b6c62"
+    },
+    {
+      "image": "3819.png",
+      "sha256": "16f6f8c14053e9de9454155cb57e84d85117ae4aafdd549de5eb00ce334ae8c4"
+    },
+    {
+      "image": "3846.png",
+      "sha256": "4ef8caf44905c009b85ff39e71684851e8947e55f3b4256215afd772bc1fa695"
+    },
+    {
+      "image": "3872.png",
+      "sha256": "4e500c508f9fd8f6ddc9f247f43bdc942afdcea00f16930d84af0eeb332c903c"
+    },
+    {
+      "image": "3899.png",
+      "sha256": "3b4b2d4f42ef9ea888224eae832e9fb4c7049509457da98b2d327117b23a8741"
+    },
+    {
+      "image": "3925.png",
+      "sha256": "33c59fd1511d6fe32eb490d9ef3475bee360490710fd7ac4ec5fda64a1591304"
+    },
+    {
+      "image": "3952.png",
+      "sha256": "0795d475c8e8f8102d0d96cd49e984f09132c2662349e888fd68de472174303d"
+    },
+    {
+      "image": "3978.png",
+      "sha256": "208338c4f8959c0c73932eb48e9dcaf5b11181a8c5b11aac3b467f86b3e2202d"
+    },
+    {
+      "image": "4005.png",
+      "sha256": "b412e0a3129bbe01ef72cfcd91f22b7892109a8a7232da95b905ed6875cb3fee"
+    },
+    {
+      "image": "4031.png",
+      "sha256": "613f72af1a903754bc9b6ec46b7235cb8c675f9ec5d9866de4e1f8f2ebf43cd6"
+    },
+    {
+      "image": "4058.png",
+      "sha256": "c49fe155f549c32da8c953d008ba1fa4f3852a2bc5f8665e81bf777e762f89ea"
+    },
+    {
+      "image": "4084.png",
+      "sha256": "24ff127ae80e8c21415e8466ec3f03c35e16bb2afd9b91868ee8d3236d618ff5"
+    },
+    {
+      "image": "4111.png",
+      "sha256": "c2766a21cd90994f6e86087df85c42bfe64b0c299ba50bd78e294911915c97e4"
+    },
+    {
+      "image": "4137.png",
+      "sha256": "d783f0ed46929734341c78104d30c4a1b404fa5cbcbe788f3528dcd19d95c53a"
+    },
+    {
+      "image": "4164.png",
+      "sha256": "d477e731ee5b9f30f1c0a29a9ac9f172146e22cdb593f05f54b52f36a0c1bc47"
+    },
+    {
+      "image": "4190.png",
+      "sha256": "1fb30e24f8b1d4554261d8151ed7c120cb15368369a1c813656e32c5c52198ae"
+    }
+  ],
+  "uses_ground_truth": false,
+  "class_record_counts": [
+    2,
+    40,
+    45,
+    36,
+    30,
+    30,
+    45
+  ],
+  "clusters": 3,
+  "seed_tokens": 96,
+  "domain": "lvd",
+  "max_side": 512,
+  "transductive_if_references_overlap_evaluation": true,
+  "mIoU": 49.6,
+  "inputs": 1669
+}

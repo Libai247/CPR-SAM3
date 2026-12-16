@@ -1,102 +1,81 @@
-# Implementation and Evaluation Notes
+# Reproducing the revised manuscript
 
-## What Is Preserved
+## Table 17, rebuilt banks
 
-The implementation of `CrossExpertTrajectorySegmentor` and its dependencies
-is retained under `cpr_sam3/research/`. Historical module names are kept for
-comparison with the experiment code. [provenance.json](../provenance.json)
-records the source files and hashes. Changes to those files are limited to
-imports and default asset paths.
+Follow [installation](../README.md#installation) and [data preparation](DATASETS.md).
+Use the pinned SegEarth-OV3 commit `87e5cc18c8bc9c0b4713b975587281ac1c97c79a`,
+the SAM3 checkpoint and the DINOv3 ViT-L/16 LVD checkpoint. Configure
+`paths.json`. From the repository root, choose one command.
 
-The public evaluator measures the configured final prediction with standard
-IoU metrics. Historical diagnostic metrics are not imported, and ground-truth
-oracle comparisons do not select the output.
+```bash
+# Validate the 256 reference files without loading either model
+python reproduce.py --check-only
 
-## Upstream Version
+# Rebuild and evaluate a single dataset
+python reproduce.py --dataset vaihingen --output work_dirs/one
 
-The installation command pins SegEarth-OV3 to
-[`87e5cc18c8bc9c0b4713b975587281ac1c97c79a`](https://github.com/earth-insights/SegEarth-OV-3/tree/87e5cc18c8bc9c0b4713b975587281ac1c97c79a).
-Its baseline file matches the normalized SHA256 in `provenance.json`, checked
-on 2026-10-27. The baseline is loaded from that external checkout rather than
-copied into this repository.
+# Rebuild and evaluate all four datasets sequentially on CUDA
+python reproduce.py --dataset all --output work_dirs/table17
+```
 
-Startup checks the baseline hash. To test a different version, pass
-`--allow-upstream-drift` and record that version with the results. The pinned
-baseline does not pin the SAM3 or DINOv3 packages, nor recover the original
-experiment environment.
+Use `--data-dir` for the parent of the four dataset directories if it differs
+from `data`. Each output dataset directory must be new. The script checks
+the exact bytes and order of the 64 reference images against the
+[manifests](../configs/references), passes the list to the bank builder,
+checks the evaluation count and writes `metrics.json` and `comparison.json`.
+A hash mismatch indicates different image bytes. Check preprocessing and file
+encoding before comparing scores. Hashes cover the reference subset only.
 
-## Fixed Outputs
+| Dataset | Inputs | Primary rule | Table 1 | Archived bank | Rebuilt bank |
+|---|---:|---|---:|---:|---:|
+| Vaihingen | 398 | direct_vote | 62.93 | 62.92 | 62.92 |
+| Potsdam | 2016 | presence_vote | 60.15 | 60.15 | 60.15 |
+| LoveDA | 1669 | schema_route | 49.59 | 49.60 | 49.60 |
+| OpenEarthMap | 384 | direct_raw | 47.23 | 47.25 | 47.20 |
 
-Each benchmark profile specifies one output family:
+Values are dataset mIoU in percent. The last column is the target of
+`reproduce.py`. The archived banks are not distributed. The four rebuilt
+results come from the recorded evaluations of commit `5d5d3e9` with the
+CPU histogram adapter now included in [tools/eval.py](../tools/eval.py).
+The adapter transfers predictions and masks to CPU for MMSegmentation
+intersection and union counts. Model inference stays on GPU.
+The runner orchestrates the same builder and evaluator. The comparison
+reports the measured difference without enforcing a target score.
 
-| Benchmark profile | Output family |
-| --- | --- |
-| Vaihingen | `direct_vote` |
-| Potsdam | `presence_vote` |
-| LoveDA | `schema_route` |
-| OpenEarthMap | `direct_raw` |
+The recorded environment used Python 3.12.13, PyTorch 2.10.0+cu128,
+TorchVision 0.25.0+cu128, MMCV 2.1.0, MMEngine 0.10.7, MMSegmentation 1.2.2,
+NumPy 1.26.4 and Pillow 12.2.0. See [environment notes](ENVIRONMENT.md).
+The original reference protocol is transductive. It uses RGB images from
+the evaluation collection without masks. The new runner targets this
+protocol. It does not run image-disjoint ablations.
 
-These settings come from the research visualization configs. The runner does
-not read labels or IoUs to choose a family. They are benchmark-specific
-settings, not a validated universal routing policy; selecting a different
-family after checking test mIoU would be test-label tuning.
+## How a prediction is selected
 
-## Differences from the Manuscript Description
+The [profiles](../configs) fix the primary prediction before evaluation.
+The same class prompts and input masks apply to the paired baseline.
+The runner never selects a branch by its evaluation score.
 
-The manuscript equations describe the overall procedure, but are not a
-complete specification of the implementation. The code also includes:
+1. **Section 3.2.** The candidate pool combines SAM3 outputs and the aligned
+   prediction. A map casts one vote per pixel. The reference label receives
+   no extra vote simply by being the reference.
+2. **Section 3.3.** [Prototype construction](../cpr_sam3/prototypes.py)
+   pools reliable features from the specified RGB images. DINOv3 supplies
+   visual affinity. Local support measures neighborhood agreement.
+3. **Section 3.4.** [Branch verification](../cpr_sam3/research/unified_cross_foundation_trajectory/segmentor.py)
+   can undo a change or rescue a runner-up. The latter may lie outside the vote pool.
+   The call with `eligible=cfv.eq(official)` refines only pixels still holding
+   the native label.
+4. **Equations 12 and 13.** [Candidate refinement](../cpr_sam3/research/trajectory_cross_foundation_selector/segmentor.py)
+   ranks voted classes by affinity plus 0.025 times votes. At one vote the
+   minimum adds no filter. A different class must improve affinity and have
+   local support of at least 0.35. The update considers at most 8% per branch,
+   ranked by affinity gain plus 0.01 times votes. This controls how many
+   eligible pixels change. It is separate from the earlier rescue step.
+5. **Equations 14 and 15.** [Reconciliation](../cpr_sam3/research/cross_expert_trajectory_consensus/segmentor.py)
+   uses affinity plus 0.05 times local support on disagreements. A tie keeps
+   the primary label. [The wrapper](../cpr_sam3/model.py) returns the
+   configured `evidence_max` output.
 
-- Fixed response and class-schema hypotheses.
-- Candidate confirmation/veto and prototype rescue gates.
-- A trajectory score containing a vote term, a visual-improvement condition,
-  a local-support threshold and a bounded change budget.
-- Evidence-max reconciliation between the response and rotation branches.
-
-Setting the minimum vote count to one leaves the other gates active. In a
-candidate-union-only formulation, that vote threshold alone cannot exclude
-members of the union. This distinction matters for interpreting module
-ablations or implementing the compact formula independently.
-
-Exact agreement between this packaged implementation, the manuscript equations,
-and the ablation definitions has not been established. It still requires the
-original checkpoint versions, reference-image lists, and raw evaluation logs.
-
-## Prototype Protocol
-
-The builder uses the original sorted-uniform image sampling, quality-weighted
-pooling, and clustering functions with frozen DINOv3 ViT-L/16 and LVD
-normalization. It records the reference RGB images and their hashes and reads
-no annotation masks. The original banks are not bundled. Reference images,
-preprocessing, encoder revisions, and checkpoints can all affect a rebuilt bank.
-
-The README example is transductive because its reference images come from the
-evaluation partition. Image-disjoint evaluation needs a separate reference
-source and an overlap check. Reference images, thresholds, and prompts must
-be selected without test-label tuning.
-
-## Environment and Performance
-
-Each run records installed package versions. Core versions have been recovered
-from the experiment restore record and evaluation logs; see
-[Environment](ENVIRONMENT.md). The complete original server lockfile and MMCV
-build details remain unavailable. The documented installation has not yet
-been validated from scratch in a fresh CUDA environment.
-
-The research predictor computes multiple candidates before the wrapper selects
-the configured output. Runtime and peak memory for this wrapper have not been
-measured; manuscript efficiency figures cannot be assumed to apply. Prototype
-construction is an additional cost and should be measured separately.
-
-## Remaining GPU Checks
-
-- [ ] Confirm upstream source and exact SAM3 / DINOv3 revisions.
-- [ ] Run `tools/doctor.py` in the intended CUDA environment.
-- [ ] Export the successful environment package list.
-- [ ] Validate baseline on the original prepared image/label split.
-- [ ] Check exact reference-image hashes or disclose a new bank.
-- [ ] Run a one-image label-free demo and check class IDs and geometry.
-- [ ] Run all four datasets and compare to the original raw logs.
-- [ ] Audit manuscript equations and cumulative ablation definitions.
-- [ ] Measure full inference and prototype construction separately.
-
-CPU tests and source checks do not mark these GPU/benchmark items complete.
+In Table 5 the two verified maps give 54.65 and the two refined maps
+give 54.97. The 0.32-point difference measures the whole refinement step.
+The one-vote minimum alone excludes no voted label.

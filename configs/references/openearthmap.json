@@ -1,0 +1,281 @@
+{
+  "dataset": "openearthmap",
+  "sampling": "sorted_uniform_linspace",
+  "references": [
+    {
+      "image": "aachen_11.tif",
+      "sha256": "ed42d481d9a43d687a106da55c34cced22ec3df481e9861bb015303a47ea01de"
+    },
+    {
+      "image": "aachen_8.tif",
+      "sha256": "0103e6c35b3bb16e2b5b9168b68aee3ba47ef705970923a22f08904493ddd39b"
+    },
+    {
+      "image": "accra_14.tif",
+      "sha256": "5421526518f6de5f6e521993caefdfb0f07165723ebb709775758c7b689e259e"
+    },
+    {
+      "image": "accra_60.tif",
+      "sha256": "da80ca27c5856e726672b926955b5ea477c9c5b663ead865c38cae9202d442ce"
+    },
+    {
+      "image": "al_qurnah_55.tif",
+      "sha256": "fc0366be360f686a514bd4f6c5636e09a42308b23fc37a239dac0e1914ea29c5"
+    },
+    {
+      "image": "austin_46.tif",
+      "sha256": "9823b75776cc5fd96ee4469096510093ed773b0220d68cd343c0b9735b0cae81"
+    },
+    {
+      "image": "baybay_64.tif",
+      "sha256": "ca37a071b7a3b9f7c60c78db2a1a6d18af5b5bf0d0021af05f804f326959b5c5"
+    },
+    {
+      "image": "bielefeld_68.tif",
+      "sha256": "6b951107a52d88c404c303c4d4234244090afb7e2876c2a63ccee148a7ff7b03"
+    },
+    {
+      "image": "buenos_aires_43.tif",
+      "sha256": "342171294e7b30db38ca51a0320ea6c506683dbf67f383457920c62bf8bf14e4"
+    },
+    {
+      "image": "chicago_13.tif",
+      "sha256": "af5225cff6f2592d27d0d0bc401ced2910897f57b71755b91283a9b05a2b899a"
+    },
+    {
+      "image": "chiclayo_21.tif",
+      "sha256": "d1f2d277e0ed506ef6fc0b4d967f70385b1864157d6ccb0e62a5dba15975f181"
+    },
+    {
+      "image": "chincha_29.tif",
+      "sha256": "99d8ada5c77b74511842dc1a6c89f9eb8a05bc690a29c9601a1b1f1402a21242"
+    },
+    {
+      "image": "chisinau_19.tif",
+      "sha256": "3a259507b116626fe5ad6da4e8d317bb5689becb0246c00c191b6dfaef38e891"
+    },
+    {
+      "image": "christchurch_18.tif",
+      "sha256": "711b2cfb54536fe4849a02356e6ed438431961a78a11dfb2f4782c668c7c7e11"
+    },
+    {
+      "image": "coxsbazar_35.tif",
+      "sha256": "84a5934f56298e3cd3c3b5563272bac41b61dad9d5c9c684077459489b5037fb"
+    },
+    {
+      "image": "coxsbazar_81.tif",
+      "sha256": "cd9bb6aaca6cd110a57f58f3d19d8e30d7b9eff54c2361eda4741b3f91bfe3b5"
+    },
+    {
+      "image": "daressalaam_128.tif",
+      "sha256": "8041cc5cfaa67e18fe5909422980f96d6d8678a0cb5bf1b5aae3546fc3d5fe68"
+    },
+    {
+      "image": "daressalaam_36.tif",
+      "sha256": "4845e44755c38c1872a0f9e0a3ed770481ddae3d74f2e2628aa8df51b3e38be2"
+    },
+    {
+      "image": "dhaka_61.tif",
+      "sha256": "b778d9e43334ff9f81c29b58f6ec806089e37835ffd9672eab16bb5c98ee58b7"
+    },
+    {
+      "image": "dortmund_13.tif",
+      "sha256": "5f2fafdb29188a3696fd10a1665a9908f6997ae6e878a96a05e3730403f77269"
+    },
+    {
+      "image": "dortmund_63.tif",
+      "sha256": "ac51a4ff37231f3c988136b1eb08df65ec50d83965b6005aa3164173d5479204"
+    },
+    {
+      "image": "duesseldorf_36.tif",
+      "sha256": "bb12a6104bab165e3248fd8e2ed98436b4242569b9d35a9d13af2c2d3e34a020"
+    },
+    {
+      "image": "ica_32.tif",
+      "sha256": "f2603114d3c8fcf05c90ef35e729861164f60bb1edbea05ce658957bb07eade4"
+    },
+    {
+      "image": "kagera_38.tif",
+      "sha256": "fd4c1972d8fd2abacc89560203898788066fcfc22282eb1b5c568edf6ba50f37"
+    },
+    {
+      "image": "khartoum_11.tif",
+      "sha256": "b5b38b6f00262ffdee68f90f9063bf389edda91f5ed866b9cb62aa2e6fc849fe"
+    },
+    {
+      "image": "kinshasa_2.tif",
+      "sha256": "4050e40078e1b09a3feb0baee5270f5af367e7f0f109f6b70e3ce6f543c42a4b"
+    },
+    {
+      "image": "koeln_15.tif",
+      "sha256": "088047d0cc411faa763a60aa79f3bb4ec1534a9a5d2d216e53d530167c73acb0"
+    },
+    {
+      "image": "koeln_62.tif",
+      "sha256": "f0bb793f00e6b57bb4819422ab03163b6de83a255f06fabfa765e9b32114a20c"
+    },
+    {
+      "image": "kyoto_32.tif",
+      "sha256": "67fea11c8e386446f490115dced252aa6ea3f8cc1fd511fe63b63b40ae03f916"
+    },
+    {
+      "image": "lambayeque_17.tif",
+      "sha256": "5154754be555da36955c7015e251b0321ff88e2dae6d3c15bef0faf7c06160e6"
+    },
+    {
+      "image": "lima_40.tif",
+      "sha256": "e445a7565e463018509f42cf63333c167dbd89e19516aa7a3efd677b1e4fe649"
+    },
+    {
+      "image": "lohur_27.tif",
+      "sha256": "c591c18ece693cba3b51478567a0ece8a1055b15b580151d75751a5c7f8a04c3"
+    },
+    {
+      "image": "mahe_38.tif",
+      "sha256": "13c061aedae817addd80ed293613009bec58749fb6e2ba5bc8f4a8c8ad907f35"
+    },
+    {
+      "image": "malopolskie_24.tif",
+      "sha256": "5c840ab0ae1718aedb87ee215c820ae2914dba746f6a7f8e53f4b5622eb10c75"
+    },
+    {
+      "image": "mazowieckie_31.tif",
+      "sha256": "d7c895c28b8b97072336b9cbf33ec019a7345d900b478d782956c31781d61454"
+    },
+    {
+      "image": "melbourne_66.tif",
+      "sha256": "c63055fbecd735e9eb4a8aab45d1f83bb401aea96ba286cda2c82928a2ac2337"
+    },
+    {
+      "image": "monrovia_41.tif",
+      "sha256": "6577e6d0a1462fd98dad237baecbe7d665a35746e6aa9c247be81a73f459b796"
+    },
+    {
+      "image": "muenster_18.tif",
+      "sha256": "6dd729c4806cd7d38716c58d62ab6bb5605c2884cc743a5bd2a0031b4ccd78a9"
+    },
+    {
+      "image": "ngaoundere_19.tif",
+      "sha256": "5e41ab8c5301f34b40fe4166636e515834d98d6f444aecaa3c151fb28ac1584b"
+    },
+    {
+      "image": "ngaoundere_9.tif",
+      "sha256": "f162a4031b9508a7cf0b2d09f7b1cb4605cf4e0e91e497d83afdb0b52f6d5bb9"
+    },
+    {
+      "image": "paris_34.tif",
+      "sha256": "064e98f570baa3326757e2b5cd0b6203028d1bb075f7d32365cdb2425f873a23"
+    },
+    {
+      "image": "pisco_39.tif",
+      "sha256": "8bc6b6345ce3b1d85402baf67bc4ee1934d56935a10b4e022d13179ab6182ff6"
+    },
+    {
+      "image": "piura_48.tif",
+      "sha256": "5d9419debc6d5d66dcbce1b7b2091e297dd271ad602f2429271532e0532e3d05"
+    },
+    {
+      "image": "pomorskie_31.tif",
+      "sha256": "84c47b0b22390819bead0c172ee91f7860924fa760549a7ea8bc0326a44eb4bf"
+    },
+    {
+      "image": "rio_53.tif",
+      "sha256": "30e6702776d622ba2585f7a845b57a85c126ab47cb5913e985a7c11c57309bdc"
+    },
+    {
+      "image": "rotterdam_14.tif",
+      "sha256": "d67c376c6726f39282325c25d307b18387ffa8635544312bb29ac12eaa901209"
+    },
+    {
+      "image": "san_tome_33.tif",
+      "sha256": "d5d28b756393ba526cbe3ffd05c5c8487d715ebff9d04ed610e3874dafe9671c"
+    },
+    {
+      "image": "santiago_42.tif",
+      "sha256": "3f49ce56f16a56134f82fce5ef0b5efbd6acac367b0a6394b152c2fe68313dc5"
+    },
+    {
+      "image": "sechura_48.tif",
+      "sha256": "b73025a8b8525703c7fd5085da72dea56eeac34ba8db372462f5136f8235943a"
+    },
+    {
+      "image": "shanghai_46.tif",
+      "sha256": "fb4978211b543c9c3317b4dc1bf57472773629c82ff45b1438fc080897ca59dc"
+    },
+    {
+      "image": "slaskie_40.tif",
+      "sha256": "dc7b6e67b0818c59e2faf5e20de80eaf4e5c14c2540496a5f3552e719bac9660"
+    },
+    {
+      "image": "svaneti_32.tif",
+      "sha256": "88b67f14c4673789e5977e017b6e7e995bdd781e921b9cb7b333bfcdac18ba44"
+    },
+    {
+      "image": "swietokrzyskie_28.tif",
+      "sha256": "78002c1256ad5a09a86954c92e2be0b9f2db010585e38ca7e6111867a5ab8191"
+    },
+    {
+      "image": "tokyo_24.tif",
+      "sha256": "844ceea095b903e395f079df61632905fce5625d455d0685dac89958fe6ccbd5"
+    },
+    {
+      "image": "tonga_44.tif",
+      "sha256": "6f5a7af2f16d93172ade57b26d26148f2d58d2f8984547cfed9a8dac9dd883ba"
+    },
+    {
+      "image": "tyrolw_36.tif",
+      "sha256": "8b7bc78e787aaeeecfc736643160a092df3884be05f3656283c822c6d515813e"
+    },
+    {
+      "image": "ulaanbaatar_18.tif",
+      "sha256": "e834005f95f7b2ca103489003076be1804eb081c0844564b7e443753249ddbe9"
+    },
+    {
+      "image": "vegas_34.tif",
+      "sha256": "6e56231db324d90260b7549ccca224b0f737280e477b93db7b262a20f81c2f29"
+    },
+    {
+      "image": "vienna_53.tif",
+      "sha256": "e83b3542baf8b54deb23ac241dc1396e42a077af73a886f16dbe9ba75a0de327"
+    },
+    {
+      "image": "viru_41.tif",
+      "sha256": "d114e0827b384c7ae7558dac69bbc7a7e46c941f04add9a7e631df74a848ec9d"
+    },
+    {
+      "image": "wielkopolskie_18.tif",
+      "sha256": "00eadd42ecc9efb0aba121a342cfbd62a876057e17133bf4f272e54269c42ec0"
+    },
+    {
+      "image": "zanzibar_125.tif",
+      "sha256": "ddc56f8b0af7443bc3eff5a1c4a31c09341117f2b62d007703130ff7a1414265"
+    },
+    {
+      "image": "zanzibar_5.tif",
+      "sha256": "074ec248d851f7d6832b9eccacf58c13089b298823b1b939f5f5fccc2c68a9ea"
+    },
+    {
+      "image": "zanzibar_99.tif",
+      "sha256": "8a5f0a38ccd19dfc5b8b7b27ba93a443c3bb44e99b24c53dfb229267a9f5ccf4"
+    }
+  ],
+  "uses_ground_truth": false,
+  "class_record_counts": [
+    3,
+    15,
+    53,
+    36,
+    8,
+    53,
+    14,
+    25,
+    56
+  ],
+  "clusters": 3,
+  "seed_tokens": 96,
+  "domain": "lvd",
+  "max_side": 512,
+  "transductive_if_references_overlap_evaluation": true,
+  "mIoU": 47.2,
+  "inputs": 384
+}

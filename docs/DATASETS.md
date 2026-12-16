@@ -49,8 +49,8 @@ class set, and ignore-label mapping.
 
 The manuscript reports 398 / 2016 / 1669 / 384 evaluation images for Vaihingen /
 Potsdam / LoveDA / OpenEarthMap. Matching image counts alone does not establish
-an identical split. Exact reproduction also requires the original crop
-preprocessing and reference-image manifests, which are not bundled here.
+an identical split. Use the same crop preprocessing. The [rebuilt-bank manifests](../configs/references)
+record the filenames and hashes for the reference subset of each dataset.
 
 ## Reference Images
 

@@ -1,4 +1,9 @@
-# Local Validation
+# Validation history
+
+For the Table 17 evaluation, see [the reproduction guide](REPRODUCIBILITY.md).
+
+## Original CPU release checks
+
 
 Source-release preparation date: 2026-10-26.
 Last CPU/source check: 2026-10-27.
@@ -26,8 +31,7 @@ CUDA was unavailable. No SAM3 or DINOv3 checkpoint was loaded. No dataset was
 evaluated, no real inference image was generated, and no fresh GPU environment
 installation was validated. The reference metric table is not a test result.
 
-The GitHub workflow runs CPU tests and source checks only. Passing that workflow
-does not complete the benchmark checklist in REPRODUCIBILITY.md.
+The GitHub workflow runs CPU tests and source checks only. GPU evaluation is separate from these checks.
 
 Run the local checks with:
 
