@@ -1,6 +1,6 @@
 # Reproducing the revised manuscript
 
-## Table 17, rebuilt banks
+## Table 18, rebuilt banks
 
 Follow [installation](../README.md#installation) and [data preparation](DATASETS.md).
 Use the pinned SegEarth-OV3 commit `87e5cc18c8bc9c0b4713b975587281ac1c97c79a`,
@@ -15,7 +15,7 @@ python reproduce.py --check-only
 python reproduce.py --dataset vaihingen --output work_dirs/one
 
 # Rebuild and evaluate all four datasets sequentially on CUDA
-python reproduce.py --dataset all --output work_dirs/table17
+python reproduce.py --dataset all --output work_dirs/table18
 ```
 
 Use `--data-dir` for the parent of the four dataset directories if it differs
@@ -77,6 +77,6 @@ The runner never selects a branch by its evaluation score.
    the primary label. [The wrapper](../cpr_sam3/model.py) returns the
    configured `evidence_max` output.
 
-In Table 5 the two verified maps give 54.65 and the two refined maps
+In Table 6, the two verified maps give 54.65 and the two refined maps
 give 54.97. The 0.32-point difference measures the whole refinement step.
 The one-vote minimum alone excludes no voted label.

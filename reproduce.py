@@ -1,4 +1,4 @@
-"""Replay the rebuilt-bank evaluation (Table 17) on prepared datasets."""
+"""Replay the rebuilt-bank evaluation (Table 18) on prepared datasets."""
 import argparse
 import hashlib
 import json
@@ -48,7 +48,7 @@ def run(dataset, args):
                     "--expected-images", str(spec["inputs"])], cwd=ROOT, check=True)
     score = json.loads((work / "metrics.json").read_text())["mIoU"]
     report = dict(dataset=dataset, images=spec["inputs"], measured=score,
-                  table17_rebuilt=spec["mIoU"], delta_points=round(score - spec["mIoU"], 4))
+                  table18_rebuilt=spec["mIoU"], delta_points=round(score - spec["mIoU"], 4))
     (work / "comparison.json").write_text(json.dumps(report, indent=2) + "\n")
     print(report, flush=True)
 
@@ -58,7 +58,7 @@ if __name__ == "__main__":
     parser.add_argument("--dataset", choices=["all", *FOLDERS], default="all")
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--paths", type=Path, default=Path("paths.json"))
-    parser.add_argument("--output", type=Path, default=Path("work_dirs/table17"))
+    parser.add_argument("--output", type=Path, default=Path("work_dirs/table18"))
     parser.add_argument("--check-only", action="store_true", help="Verify reference hashes without CUDA")
     options = parser.parse_args()
     for name in FOLDERS if options.dataset == "all" else [options.dataset]:

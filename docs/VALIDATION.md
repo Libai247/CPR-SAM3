@@ -1,6 +1,6 @@
 # Validation history
 
-For the Table 17 evaluation, see [the reproduction guide](REPRODUCIBILITY.md).
+For the Table 18 evaluation, see [the reproduction guide](REPRODUCIBILITY.md).
 
 ## Original CPU release checks
 

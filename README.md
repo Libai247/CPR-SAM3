@@ -134,7 +134,7 @@ Reference directories in the last column are relative to the dataset root.
 
 After installation, data preparation and path configuration, run
 `python reproduce.py --dataset vaihingen` to rebuild the prototype bank,
-evaluate the model and compare the result with Table 17. Use
+evaluate the model and compare the result with Table 18. Use
 `python reproduce.py --check-only` to verify reference images without inference.
 See [all four datasets](docs/REPRODUCIBILITY.md).
 
